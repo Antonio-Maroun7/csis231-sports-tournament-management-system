@@ -57,6 +57,15 @@
 			<artifactId>lombok</artifactId>
 			<scope>provided</scope>
 		</dependency>
+		<!-- Database migrations: Flyway runs db/migration/*.sql at startup -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+		</dependency>
 		<!-- Spring Security: filter chain + BCrypt (spring-security-crypto comes with it) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

@@ -200,3 +200,15 @@ The final phase will add venues, venue availability, match scheduling, match res
 ## Author
 
 Antonio Maroun, CSIS 231 – Java Technologies, University of Balamand
+
+
+My project follows the same flow we built in class, organized by feature. 
+When I click a button in JavaFX, the screen’s controller calls an API class on a background thread, 
+so the window never freezes. The request goes to the Spring Boot server as JSON over HTTP, w
+ith my JWT in the Authorization header. On the server, the JWT filter checks the token and
+identifies me. The controller receives a request DTO and validates it with @Valid. 
+The service applies the business rules, for example only a team’s own manager can edit it, 
+and calls the repository. The repository uses Spring Data JPA and Hibernate to read or write PostgreSQL. 
+A mapper turns the entity back into a response DTO, which returns as JSON. If anything goes wrong,
+GlobalExceptionHandler sends back a clear error with the right status code, and the screen shows 
+the message.
