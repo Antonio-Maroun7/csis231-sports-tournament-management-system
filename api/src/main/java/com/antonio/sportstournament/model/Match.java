@@ -2,6 +2,7 @@ package com.antonio.sportstournament.model;
 
 import com.antonio.sportstournament.team.Team;
 import com.antonio.sportstournament.tournament.Tournament;
+import com.antonio.sportstournament.venue.Venue;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
