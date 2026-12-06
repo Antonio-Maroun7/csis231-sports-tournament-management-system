@@ -362,3 +362,64 @@
     -fx-text-fill: -blue;
     -fx-border-color: transparent transparent -blue transparent;
 }
+
+/* ---------- matches (mockups 16-18) ---------- */
+.badge-scheduled {
+    -fx-background-color: #1f6feb;
+}
+.badge-played {
+    -fx-background-color: #17914a;
+}
+.badge-cancelled {
+    -fx-background-color: #d64545;
+}
+/* team initials in Match Details: blue for the home team, green for the away team */
+.team-logo {
+    -fx-min-width: 150;
+    -fx-min-height: 150;
+    -fx-alignment: center;
+    -fx-background-radius: 26;
+    -fx-font-size: 46px;
+    -fx-font-weight: bold;
+}
+.team-logo-home {
+    -fx-background-color: #e8f0fe;
+    -fx-text-fill: #1f6feb;
+}
+.team-logo-away {
+    -fx-background-color: #e6f6ec;
+    -fx-text-fill: #17914a;
+}
+.match-team-name {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text;
+}
+/* "VS" before the match, the score after it */
+.match-center {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -muted;
+}
+.match-tournament {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -muted;
+}
+/* big score boxes of Enter Match Result (mockup 18) */
+.score-field {
+    -fx-pref-width: 150;
+    -fx-pref-height: 80;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+/* light-green information box (mockup 18) */
+.success-box {
+    -fx-background-color: #e6f6ec;
+    -fx-background-radius: 10;
+    -fx-padding: 16;
+    -fx-text-fill: #17914a;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}

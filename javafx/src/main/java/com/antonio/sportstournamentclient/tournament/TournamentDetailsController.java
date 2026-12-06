@@ -124,6 +124,16 @@ public class TournamentDetailsController {
                 error -> Ui.error(messageLabel, error));
     }
 
+    /** "Match Schedule" button: opens the matches of this tournament (mockup 16). */
+    @FXML
+    private void handleMatches() {
+        try {
+            SceneManager.switchScene("match/match-schedule-view.fxml");
+        } catch (IOException e) {
+            Ui.error(messageLabel, "Could not open the match schedule: " + e.getMessage());
+        }
+    }
+
     /** "Back to Tournaments" button: returns to the Tournaments view. */
     @FXML
     private void handleBack() {

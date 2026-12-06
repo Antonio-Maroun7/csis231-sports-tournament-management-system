@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -55,6 +57,20 @@ public class Formats {
      */
     public static String time(LocalTime time) {
         return time == null ? "" : TIME.format(time);
+    }
+
+    /**
+     * The times offered in the Start/End lists of the venue and match forms: every 30 minutes from 06:00 to 23:30.
+     * Uses a counter (36 half-hours), because LocalTime wraps from 23:30 back to 00:00.
+     *
+     * @return 06:00, 06:30, ... 23:30
+     */
+    public static List<LocalTime> timeChoices() {
+        List<LocalTime> times = new ArrayList<>();
+        for (int i = 0; i < 36; i++) {
+            times.add(LocalTime.of(6, 0).plusMinutes(30L * i));
+        }
+        return times;
     }
 
     /**

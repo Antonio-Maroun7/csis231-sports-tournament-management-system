@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Match Schedule View (proposal mockup 16): the matches of one tournament + the "Schedule New Match" form -->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.antonio.sportstournamentclient.match.MatchScheduleController">
+    <left>
+        <fx:include source="../core/sidebar.fxml"/>
+    </left>
+
+    <center>
+        <VBox styleClass="page" spacing="16">
+            <!-- header -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Match Schedule" styleClass="page-title"/>
+                    <Label fx:id="subtitleLabel" styleClass="page-subtitle"/>
+                </VBox>
+                <ComboBox fx:id="tournamentCombo" promptText="Choose a tournament" prefWidth="260"/>
+                <Button fx:id="scheduleButton" text="+ Schedule Match" onAction="#handleScheduleShortcut" styleClass="primary-button"/>
+            </HBox>
+
+            <!-- toolbar -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button text="Open Details" onAction="#handleOpenDetails" styleClass="secondary-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+            </HBox>
+
+            <TableView fx:id="matchTable" VBox.vgrow="ALWAYS" prefHeight="240">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                <placeholder><Label text="No matches scheduled yet"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="130"/>
+                    <TableColumn fx:id="timeColumn" text="Time" prefWidth="120"/>
+                    <TableColumn fx:id="homeColumn" text="Home Team" prefWidth="170"/>
+                    <TableColumn fx:id="awayColumn" text="Away Team" prefWidth="170"/>
+                    <TableColumn fx:id="venueColumn" text="Venue" prefWidth="170"/>
+                    <TableColumn fx:id="scoreColumn" text="Score" prefWidth="80"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="140"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="messageLabel" wrapText="true"/>
+
+            <!-- Schedule New Match (only for the tournament's organizer or an Admin) -->
+            <VBox fx:id="scheduleCard" styleClass="card" spacing="12">
+                <Label text="Schedule New Match" styleClass="card-title"/>
+                <Label fx:id="lockedLabel" styleClass="info-box" wrapText="true" maxWidth="Infinity"
+                       visible="false" managed="false"/>
+
+                <HBox spacing="14">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Home Team" styleClass="field-label"/>
+                        <ComboBox fx:id="homeCombo" promptText="Approved team" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Away Team" styleClass="field-label"/>
+                        <ComboBox fx:id="awayCombo" promptText="Approved team" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Venue" styleClass="field-label"/>
+                        <ComboBox fx:id="venueCombo" promptText="Approved venue" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="14" alignment="BOTTOM_LEFT">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Date" styleClass="field-label"/>
+                        <DatePicker fx:id="datePicker" promptText="Match date" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Start Time" styleClass="field-label"/>
+                        <ComboBox fx:id="startCombo" promptText="18:00" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="End Time" styleClass="field-label"/>
+                        <ComboBox fx:id="endCombo" promptText="19:30" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label fx:id="checkLabel" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button fx:id="checkButton" text="Check Availability" onAction="#handleCheck" styleClass="secondary-button"/>
+                    <Button fx:id="submitButton" text="Check &amp; Schedule" onAction="#handleSchedule"
+                            styleClass="primary-button" prefWidth="190"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

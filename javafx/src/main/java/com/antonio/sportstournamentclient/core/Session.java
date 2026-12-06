@@ -21,6 +21,9 @@ public class Session {
     // venue chosen in the Venues view (null = the venue form registers a new venue)
     private static Long selectedVenueId;
 
+    // match chosen in the Match Schedule view, shown by Match Details and the result form
+    private static Long selectedMatchId;
+
     private static String flashMessage;
 
     /**
@@ -134,13 +137,32 @@ public class Session {
         selectedVenueId = venueId;
     }
 
-    /** Logs out: forgets the user (and its JWT), the pending 2FA login and the selected team, tournament and venue. */
+    /**
+     * Returns the match chosen in the Match Schedule view (shown by Match Details and the result form).
+     *
+     * @return the match id, or {@code null} if none was chosen
+     */
+    public static Long getSelectedMatchId() {
+        return selectedMatchId;
+    }
+
+    /**
+     * Remembers the match chosen in the Match Schedule view.
+     *
+     * @param matchId id of the chosen match
+     */
+    public static void setSelectedMatchId(Long matchId) {
+        selectedMatchId = matchId;
+    }
+
+    /** Logs out: forgets the user (and its JWT), the pending 2FA login and the selected team, tournament, venue and match. */
     public static void clear() {
         currentUser = null;
         pendingChallenge = null;
         selectedTeamId = null;
         selectedTournamentId = null;
         selectedVenueId = null;
+        selectedMatchId = null;
     }
 
     // -------- role helpers (the server still enforces its own rules) --------

@@ -41,7 +41,7 @@ import java.util.List;
  */
 public class VenueFormController {
     /** Times offered in the Start/End lists: every 30 minutes from 06:00 to 23:30. */
-    private static final List<LocalTime> TIME_CHOICES = timeChoices();
+    private static final List<LocalTime> TIME_CHOICES = Formats.timeChoices();
 
     @FXML private Label titleLabel;
     @FXML private Label subtitleLabel;
@@ -353,14 +353,5 @@ public class VenueFormController {
 
     private static Comparator<AvailabilityResponse> byDateAndStart() {
         return Comparator.comparing(AvailabilityResponse::availableDate).thenComparing(AvailabilityResponse::startTime);
-    }
-
-    // 36 half-hours: 06:00, 06:30, ... 23:30 (a counter, because LocalTime wraps from 23:30 back to 00:00)
-    private static List<LocalTime> timeChoices() {
-        List<LocalTime> times = new ArrayList<>();
-        for (int i = 0; i < 36; i++) {
-            times.add(LocalTime.of(6, 0).plusMinutes(30L * i));
-        }
-        return times;
     }
 }
