@@ -22,6 +22,7 @@ import com.antonio.sportstournament.venue.VenueService;
 import com.antonio.sportstournament.venue.VenueStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.antonio.sportstournament.standing.StandingService;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -57,17 +58,21 @@ public class MatchService {
     private final VenueService venueService;
     private final VenueAvailabilityService availabilityService;
     private final RegistrationService registrationService;
-    private final MatchMapper mapper;
+    private final StandingService standingService;
+    private final MatchMapper mapper;;
+
 
     public MatchService(MatchRepository repository, TournamentService tournamentService, TeamService teamService,
                         VenueService venueService, VenueAvailabilityService availabilityService,
-                        RegistrationService registrationService, MatchMapper mapper) {
+                        RegistrationService registrationService, StandingService standingService,
+                        MatchMapper mapper) {
         this.repository = repository;
         this.tournamentService = tournamentService;
         this.teamService = teamService;
         this.venueService = venueService;
         this.availabilityService = availabilityService;
         this.registrationService = registrationService;
+        this.standingService = standingService;
         this.mapper = mapper;
     }
 
@@ -251,7 +256,9 @@ public class MatchService {
         match.setHomeScore(request.homeScore());
         match.setAwayScore(request.awayScore());
         match.setStatus(MatchStatus.COMPLETED);
-        return mapper.toResponse(repository.saveAndFlush(match));
+        Match saved = repository.saveAndFlush(match);
+        standingService.recalculate(match.getTournament());   // same transaction: both are saved, or neither
+        return mapper.toResponse(saved);
     }
 
     /**
@@ -274,7 +281,9 @@ public class MatchService {
         requireInProgress(match.getTournament());
         match.setHomeScore(request.homeScore());
         match.setAwayScore(request.awayScore());
-        return mapper.toResponse(repository.saveAndFlush(match));
+        Match saved = repository.saveAndFlush(match);
+        standingService.recalculate(match.getTournament());   // the corrected score changes the table too
+        return mapper.toResponse(saved);
     }
 
     /**

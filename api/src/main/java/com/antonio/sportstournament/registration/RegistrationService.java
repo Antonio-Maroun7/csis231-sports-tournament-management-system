@@ -198,4 +198,17 @@ public class RegistrationService {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Registration not found " + id));
     }
+
+    /**
+     * Used by the standings feature: the APPROVED teams of a tournament.
+     *
+     * @param tournamentId the tournament id
+     * @return the approved teams
+     */
+    @Transactional(readOnly = true)
+    public List<Team> findApprovedTeams(Long tournamentId) {
+        return repository.findByTournamentIdAndStatus(tournamentId, RegistrationStatus.APPROVED).stream()
+                .map(TournamentTeam::getTeam)
+                .toList();
+    }
 }

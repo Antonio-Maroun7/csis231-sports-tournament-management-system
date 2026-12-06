@@ -1,6 +1,7 @@
 package com.antonio.sportstournament.registration;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.EntityGraph;
 
 import java.util.List;
 
@@ -20,4 +21,8 @@ public interface RegistrationRepository extends JpaRepository<TournamentTeam, Lo
 
     // Rule 5 (used in Step 9): both teams of a match must be APPROVED in the tournament
     boolean existsByTournamentIdAndTeamIdAndStatus(Long tournamentId, Long teamId, RegistrationStatus status);
+
+    // Standings: every APPROVED team of a tournament has a line in the table (team loaded in the same query)
+    @EntityGraph(attributePaths = {"team"})
+    List<TournamentTeam> findByTournamentIdAndStatus(Long tournamentId, RegistrationStatus status);
 }
