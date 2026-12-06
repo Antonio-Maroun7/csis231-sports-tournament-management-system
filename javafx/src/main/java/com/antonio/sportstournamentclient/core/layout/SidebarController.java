@@ -19,6 +19,7 @@ public class SidebarController {
     @FXML private Button teamsButton;
     @FXML private Button playersButton;
     @FXML private Button tournamentsButton;
+    @FXML private Button venuesButton;
     @FXML private Button usersButton;
     @FXML private Button securityButton;
     @FXML private Label avatarLabel;
@@ -56,6 +57,8 @@ public class SidebarController {
             playersButton.getStyleClass().add("active");
         } else if (view.startsWith("tournament/") || view.startsWith("registration/")) {
             tournamentsButton.getStyleClass().add("active");
+        } else if (view.startsWith("venue/")) {
+            venuesButton.getStyleClass().add("active");
         } else if (view.startsWith("user/")) {
             usersButton.getStyleClass().add("active");
         } else if (view.startsWith("security/")) {
@@ -88,6 +91,12 @@ public class SidebarController {
     }
 
     /** "Users" button (administrators only): opens the users view. */
+    /** "Venues" item: opens the Venues view (My Venues for a Team Manager). */
+    @FXML
+    private void handleVenues() throws IOException {
+        SceneManager.switchScene("venue/venues-view.fxml");
+    }
+
     @FXML
     private void handleUsers() throws IOException {
         SceneManager.switchScene("user/users-view.fxml");

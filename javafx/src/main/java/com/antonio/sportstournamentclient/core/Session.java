@@ -18,6 +18,9 @@ public class Session {
     // tournament chosen in the Tournaments view, shown by the Tournament Details view
     private static Long selectedTournamentId;
 
+    // venue chosen in the Venues view (null = the venue form registers a new venue)
+    private static Long selectedVenueId;
+
     private static String flashMessage;
 
     /**
@@ -113,12 +116,31 @@ public class Session {
         selectedTournamentId = tournamentId;
     }
 
-    /** Logs out: forgets the user (and its JWT), the pending 2FA login and the selected team and tournament. */
+    /**
+     * Returns the venue chosen in the Venues view (shown by Venue Details, edited by the venue form).
+     *
+     * @return the venue id, or {@code null} when the venue form must register a new venue
+     */
+    public static Long getSelectedVenueId() {
+        return selectedVenueId;
+    }
+
+    /**
+     * Remembers the venue chosen in the Venues view.
+     *
+     * @param venueId id of the chosen venue, or {@code null} before opening the form to register a new one
+     */
+    public static void setSelectedVenueId(Long venueId) {
+        selectedVenueId = venueId;
+    }
+
+    /** Logs out: forgets the user (and its JWT), the pending 2FA login and the selected team, tournament and venue. */
     public static void clear() {
         currentUser = null;
         pendingChallenge = null;
         selectedTeamId = null;
         selectedTournamentId = null;
+        selectedVenueId = null;
     }
 
     // -------- role helpers (the server still enforces its own rules) --------
@@ -178,5 +200,14 @@ public class Session {
     /** A team can be edited/deleted by its own manager or by an Administrator. */
     public static boolean canManageTeam(Long managerId) {
         return isAdmin() || (isTeamManager() && currentUser.id().equals(managerId));
+    }
+
+    /**
+     * Organizers and Administrators approve, reject and disable venues (the server checks it with @PreAuthorize).
+     *
+     * @return true if the current user may review venues
+     */
+    public static boolean canReviewVenues() {
+        return isOrganizer() || isAdmin();
     }
 }

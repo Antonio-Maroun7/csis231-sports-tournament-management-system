@@ -330,3 +330,35 @@
     -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
+
+/* ---------- venues (mockups 11-15) ---------- */
+.badge-disabled {
+    -fx-background-color: #8a9bb0;
+}
+/* green "Approve" button (mockup 15) */
+.success-button {
+    -fx-background-color: #17914a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+.success-button:hover {
+    -fx-background-color: #127a3d;
+}
+/* status tabs of Venue Approval: underlined when selected */
+.tab-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -muted;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-cursor: hand;
+}
+.tab-button:selected {
+    -fx-text-fill: -blue;
+    -fx-border-color: transparent transparent -blue transparent;
+}
