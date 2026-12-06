@@ -20,6 +20,7 @@ import com.antonio.sportstournament.venue.Venue;
 import com.antonio.sportstournament.venue.VenueAvailabilityService;
 import com.antonio.sportstournament.venue.VenueService;
 import com.antonio.sportstournament.venue.VenueStatus;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.antonio.sportstournament.standing.StandingService;
@@ -60,12 +61,12 @@ public class MatchService {
     private final RegistrationService registrationService;
     private final StandingService standingService;
     private final MatchMapper mapper;;
-
+    private final ApplicationEventPublisher eventPublisher;
 
     public MatchService(MatchRepository repository, TournamentService tournamentService, TeamService teamService,
                         VenueService venueService, VenueAvailabilityService availabilityService,
                         RegistrationService registrationService, StandingService standingService,
-                        MatchMapper mapper) {
+                        MatchMapper mapper, ApplicationEventPublisher eventPublisher) {
         this.repository = repository;
         this.tournamentService = tournamentService;
         this.teamService = teamService;
@@ -74,6 +75,7 @@ public class MatchService {
         this.registrationService = registrationService;
         this.standingService = standingService;
         this.mapper = mapper;
+        this.eventPublisher = eventPublisher;
     }
 
     /**
@@ -180,7 +182,9 @@ public class MatchService {
 
         Match match = mapper.toEntity(tournament, home, away, venue, request);
         // flush now: if a parallel request booked the venue a moment ago, the exclusion constraint fails here (409)
-        return mapper.toResponse(repository.saveAndFlush(match));
+        Match saved = repository.saveAndFlush(match);
+        publishChange(saved, MatchChangeType.SCHEDULED);
+        return mapper.toResponse(saved);
     }
 
     /**
@@ -212,7 +216,9 @@ public class MatchService {
         match.setMatchDate(request.matchDate());
         match.setStartTime(request.startTime());
         match.setEndTime(request.endTime());
-        return mapper.toResponse(repository.saveAndFlush(match));
+        Match saved = repository.saveAndFlush(match);
+        publishChange(saved, MatchChangeType.RESCHEDULED);
+        return mapper.toResponse(saved);
     }
 
     /**
@@ -231,7 +237,9 @@ public class MatchService {
         tournamentService.requireOrganizerOrAdmin(caller, match.getTournament());
         requireStatus(match, MatchStatus.SCHEDULED, "Only a SCHEDULED match can be cancelled");
         match.setStatus(MatchStatus.CANCELLED);
-        return mapper.toResponse(repository.saveAndFlush(match));
+        Match saved = repository.saveAndFlush(match);
+        publishChange(saved, MatchChangeType.CANCELLED);
+        return mapper.toResponse(saved);
     }
 
     /**
@@ -258,6 +266,7 @@ public class MatchService {
         match.setStatus(MatchStatus.COMPLETED);
         Match saved = repository.saveAndFlush(match);
         standingService.recalculate(match.getTournament());   // same transaction: both are saved, or neither
+        publishChange(saved, MatchChangeType.RESULT_RECORDED);
         return mapper.toResponse(saved);
     }
 
@@ -283,7 +292,13 @@ public class MatchService {
         match.setAwayScore(request.awayScore());
         Match saved = repository.saveAndFlush(match);
         standingService.recalculate(match.getTournament());   // the corrected score changes the table too
+        publishChange(saved, MatchChangeType.RESULT_RECORDED);
         return mapper.toResponse(saved);
+    }
+
+    private void publishChange(Match match, MatchChangeType changeType) {
+        eventPublisher.publishEvent(new MatchChangedEvent(match.getTournament().getId(), changeType,
+                mapper.toResponse(match)));
     }
 
     /**

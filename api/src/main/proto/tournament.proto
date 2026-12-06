@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package sportstournament.v1;
+
+option java_multiple_files = true;
+option java_package = "com.antonio.sportstournament.grpc.proto";
+option java_outer_classname = "TournamentProto";
+
+service TournamentLiveService {
+  rpc ListApprovedVenues(Empty) returns (VenueList);
+  rpc CheckVenueAvailability(AvailabilityCheckRequest) returns (AvailabilityCheckReply);
+  rpc ListMatches(TournamentRef) returns (MatchList);
+  rpc GetStandings(TournamentRef) returns (StandingList);
+  rpc WatchMatches(TournamentRef) returns (stream MatchEvent);
+}
+
+message Empty {}
+
+message TournamentRef {
+  int64 tournament_id = 1;
+}
+
+message VenueList {
+  repeated Venue venues = 1;
+}
+
+message Venue {
+  int64 id = 1;
+  string venue_name = 2;
+  string location = 3;
+  int32 capacity = 4;
+  string surface_type = 5;
+  int64 team_id = 6;
+  string team_name = 7;
+  int64 manager_id = 8;
+  string manager_name = 9;
+  string status = 10;
+  string created_at = 11;
+}
+
+message AvailabilityCheckRequest {
+  int64 venue_id = 1;
+  string date = 2;
+  string start_time = 3;
+  string end_time = 4;
+  int64 exclude_match_id = 5;
+}
+
+message AvailabilityCheckReply {
+  bool available = 1;
+  string reason = 2;
+  optional int64 conflicting_match_id = 3;
+}
+
+message MatchList {
+  repeated Match matches = 1;
+}
+
+message Match {
+  int64 id = 1;
+  int64 tournament_id = 2;
+  string tournament_name = 3;
+  int64 organizer_id = 4;
+  int64 home_team_id = 5;
+  string home_team_name = 6;
+  int64 away_team_id = 7;
+  string away_team_name = 8;
+  int64 venue_id = 9;
+  string venue_name = 10;
+  string venue_location = 11;
+  string match_date = 12;
+  string start_time = 13;
+  string end_time = 14;
+  optional int32 home_score = 15;
+  optional int32 away_score = 16;
+  string status = 17;
+  int64 version = 18;
+}
+
+message StandingList {
+  repeated Standing standings = 1;
+}
+
+message Standing {
+  int32 rank = 1;
+  int64 team_id = 2;
+  string team_name = 3;
+  int32 played = 4;
+  int32 won = 5;
+  int32 drawn = 6;
+  int32 lost = 7;
+  int32 goal_diff = 8;
+  int32 points = 9;
+}
+
+message MatchEvent {
+  string event_type = 1;
+  Match match = 2;
+}
