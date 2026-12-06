@@ -26,6 +26,7 @@ module com.antonio.sportstournamentclient {
     opens com.antonio.sportstournamentclient.registration to javafx.fxml;
     opens com.antonio.sportstournamentclient.venue to javafx.fxml;
     opens com.antonio.sportstournamentclient.match to javafx.fxml;
+    opens com.antonio.sportstournamentclient.standing to javafx.fxml;
     opens com.antonio.sportstournamentclient.user to javafx.fxml;
     opens com.antonio.sportstournamentclient.security to javafx.fxml;
 
@@ -37,6 +38,7 @@ module com.antonio.sportstournamentclient {
     opens com.antonio.sportstournamentclient.registration.dto to com.fasterxml.jackson.databind;
     opens com.antonio.sportstournamentclient.venue.dto to com.fasterxml.jackson.databind;
     opens com.antonio.sportstournamentclient.match.dto to com.fasterxml.jackson.databind;
+    opens com.antonio.sportstournamentclient.standing.dto to com.fasterxml.jackson.databind;
     opens com.antonio.sportstournamentclient.user.dto to com.fasterxml.jackson.databind;
 
     exports com.antonio.sportstournamentclient;

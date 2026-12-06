@@ -60,6 +60,16 @@ public class Formats {
     }
 
     /**
+     * A number with its sign, as in a goal difference column: 8 becomes "+8", -4 stays "-4", 0 stays "0".
+     *
+     * @param value the number
+     * @return the signed text
+     */
+    public static String signed(int value) {
+        return value > 0 ? "+" + value : String.valueOf(value);
+    }
+
+    /**
      * The times offered in the Start/End lists of the venue and match forms: every 30 minutes from 06:00 to 23:30.
      * Uses a counter (36 half-hours), because LocalTime wraps from 23:30 back to 00:00.
      *

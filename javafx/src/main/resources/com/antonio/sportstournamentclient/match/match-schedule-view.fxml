@@ -33,6 +33,7 @@
             <!-- toolbar -->
             <HBox alignment="CENTER_LEFT" spacing="10">
                 <Button text="Open Details" onAction="#handleOpenDetails" styleClass="secondary-button"/>
+                <Button text="Standings" onAction="#handleStandings" styleClass="secondary-button"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
             </HBox>

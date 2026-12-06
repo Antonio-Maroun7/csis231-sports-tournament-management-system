@@ -22,6 +22,7 @@
                     <Label fx:id="subtitleLabel" styleClass="page-subtitle"/>
                 </VBox>
                 <Button text="Match Schedule" onAction="#handleMatches" styleClass="secondary-button"/>
+                <Button text="Standings" onAction="#handleStandings" styleClass="secondary-button"/>
                 <Button text="Back to Tournaments" onAction="#handleBack" styleClass="secondary-button"/>
             </HBox>
 

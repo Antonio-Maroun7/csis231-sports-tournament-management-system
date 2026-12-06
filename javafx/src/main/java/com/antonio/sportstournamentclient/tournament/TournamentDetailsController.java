@@ -134,6 +134,16 @@ public class TournamentDetailsController {
         }
     }
 
+    /** "Standings" button: opens the league table of this tournament (mockup 19). */
+    @FXML
+    private void handleStandings() {
+        try {
+            SceneManager.switchScene("standing/standings-view.fxml");
+        } catch (IOException e) {
+            Ui.error(messageLabel, "Could not open the standings: " + e.getMessage());
+        }
+    }
+
     /** "Back to Tournaments" button: returns to the Tournaments view. */
     @FXML
     private void handleBack() {

@@ -21,6 +21,7 @@ public class SidebarController {
     @FXML private Button tournamentsButton;
     @FXML private Button venuesButton;
     @FXML private Button matchesButton;
+    @FXML private Button standingsButton;
     @FXML private Button usersButton;
     @FXML private Button securityButton;
     @FXML private Label avatarLabel;
@@ -62,6 +63,8 @@ public class SidebarController {
             venuesButton.getStyleClass().add("active");
         } else if (view.startsWith("match/")) {
             matchesButton.getStyleClass().add("active");
+        } else if (view.startsWith("standing/")) {
+            standingsButton.getStyleClass().add("active");
         } else if (view.startsWith("user/")) {
             usersButton.getStyleClass().add("active");
         } else if (view.startsWith("security/")) {
@@ -103,6 +106,12 @@ public class SidebarController {
     @FXML
     private void handleMatches() throws IOException {
         SceneManager.switchScene("match/match-schedule-view.fxml");
+    }
+
+    /** "Standings" item: opens the league table of the last chosen tournament (mockup 19). */
+    @FXML
+    private void handleStandings() throws IOException {
+        SceneManager.switchScene("standing/standings-view.fxml");
     }
 
     /** "Users" button (administrators only): opens the users view. */

@@ -136,6 +136,16 @@ public class MatchScheduleController {
         openDetails(match);
     }
 
+    /** "Standings" button: opens the league table of the same tournament (mockup 19). */
+    @FXML
+    private void handleStandings() {
+        try {
+            SceneManager.switchScene("standing/standings-view.fxml");
+        } catch (IOException e) {
+            Ui.error(messageLabel, "Could not open the standings: " + e.getMessage());
+        }
+    }
+
     /** "Check Availability" button: asks the server whether the venue is free at that time. */
     @FXML
     private void handleCheck() {
