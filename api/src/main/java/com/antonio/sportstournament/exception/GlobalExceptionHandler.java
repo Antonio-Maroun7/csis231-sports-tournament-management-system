@@ -2,6 +2,7 @@ package com.antonio.sportstournament.exception;
 
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -155,5 +156,18 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BadRequestException.class)
     public ProblemDetail handleBadRequest(BadRequestException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    /**
+     * Optimistic locking ({@code @Version}): another user saved the same row between our read and our update.
+     * Returns 409 so the client reloads instead of silently overwriting the other change.
+     *
+     * @param ex the exception thrown by Hibernate / Spring Data
+     * @return a 409 ProblemDetail
+     */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLock(OptimisticLockingFailureException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "This data was changed by someone else at the same time. Reload it and try again.");
     }
 }

@@ -176,6 +176,18 @@ public class RegistrationService {
     }
 
     /**
+     * Used by the match feature: is the team APPROVED in the tournament?
+     *
+     * @param tournamentId the tournament id
+     * @param teamId       the team id
+     * @return true if the team's registration in that tournament is APPROVED
+     */
+    @Transactional(readOnly = true)
+    public boolean isApproved(Long tournamentId, Long teamId) {
+        return repository.existsByTournamentIdAndTeamIdAndStatus(tournamentId, teamId, RegistrationStatus.APPROVED);
+    }
+
+    /**
      * Loads the registration entity.
      *
      * @param id the registration id
