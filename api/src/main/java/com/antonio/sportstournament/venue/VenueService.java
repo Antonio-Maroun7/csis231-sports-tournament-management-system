@@ -195,7 +195,7 @@ public class VenueService {
     private VenueResponse changeStatus(Long id, VenueStatus target, VenueStatus... allowedFrom) {
         Venue venue = findEntity(id);
         if (!List.of(allowedFrom).contains(venue.getStatus())) {
-            throw new ConflictException("A " + venue.getStatus() + " venue cannot become " + target);
+            throw new ConflictException("This venue is " + venue.getStatus() + " and cannot become " + target);
         }
         venue.setStatus(target);
         return mapper.toResponse(repository.save(venue));
